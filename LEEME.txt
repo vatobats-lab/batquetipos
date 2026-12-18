@@ -1,0 +1,56 @@
+ARCANA ROMANTICA - RESULTADOS AMPLIADOS CON RUNAS
+
+ARCHIVOS PRINCIPALES
+- index.html: estructura y carga de recursos externos.
+- styles.css: estilos visuales y adaptación responsive.
+- data.js: arquetipos, preguntas y matrices de tendencia.
+- app.js: navegación, puntuación, análisis y presentación de resultados.
+- assets/runes/: ocho emblemas vectoriales SVG, uno por arquetipo.
+- assets/runes/lamina-original-runas.png: imagen original de referencia utilizada para crear los emblemas individuales.
+- test.js: prueba automatizada básica de presencia de runas en resultados masculino y femenino.
+
+CAMBIOS DE ESTA VERSION
+1. Se conserva el número de preguntas: 24 en el test masculino, 24 en el femenino y 23 en compatibilidad (más la identificación inicial).
+2. Los tests masculino y femenino muestran el arquetipo dominante y su contraparte oscura.
+3. Se muestra la tendencia del arquetipo dominante: Bondadosa, Malvada u Equilibrada, con porcentajes constructivo y sombrío.
+4. Se incorpora el segundo arquetipo por puntuación, con sus rasgos y su papel complementario. Si hay empate en el segundo nivel, se muestran los empatados.
+5. Se amplía el informe con análisis general, motivaciones, forma de vincularse, respuesta ante conflictos, fortalezas, sombras, aspectos de crecimiento, conclusiones y recomendaciones.
+6. El resultado de compatibilidad permanece separado: mide preferencias sentimentales y no clasifica a la persona como bondadosa o malvada.
+7. Se integraron las runas originales en SVG monocromático en las tarjetas del arquetipo dominante y del segundo arquetipo. Si existe empate, se muestran todos los emblemas empatados.
+8. Las runas se incrustan directamente dentro de app.js como SVG vectoriales. Así no dependen de rutas externas ni de que GitHub Pages encuentre la carpeta assets/runes. Se conservan también los SVG individuales en assets/runes/ como archivos fuente.
+
+RUNAS
+- caballero.svg
+- samurai.svg
+- vaquero.svg
+- pirata.svg
+- hada.svg
+- sirena.svg
+- bruja.svg
+- vampiro.svg
+
+VALIDACIONES REALIZADAS EN ESTA ENTREGA
+- node --check en app.js y data.js: correcto.
+- test.js: correcto; simulación de resultados masculino y femenino, comprobando que aparecen las runas del dominante y del segundo arquetipo.
+- Se comprobó la presencia de los ocho SVG.
+- No se afirma una prueba visual completa en navegador ni pruebas cruzadas en Chrome, Edge, Firefox o Safari.
+
+PUBLICACION
+Reemplaza index.html, styles.css, data.js y app.js en la raíz del repositorio de GitHub Pages. La carpeta assets/runes/ se conserva en el paquete como fuente editable, pero la visualización de las runas ya no depende de que esa carpeta se publique. Después realiza un commit. Este paquete no publica automáticamente cambios en GitHub.
+
+NOTA DE USO
+Arcana Romántica es una herramienta simbólica de entretenimiento y reflexión. Sus resultados no constituyen una evaluación psicológica validada, diagnóstico ni medición objetiva de la moralidad.
+
+
+ACTUALIZACIÓN: CORRESPONDENCIAS CON EL TAROT
+- Cada resultado masculino/femenino muestra junto a la runa del arquetipo dominante sus dos arcanos asociados: representación luminosa y arcano de sombra.
+- La misma información aparece para el segundo arquetipo cuando existe una segunda puntuación diferenciada.
+- Las correspondencias también se incorporan al texto copiable del resultado.
+- Se conservan las ocho runas SVG y el test de compatibilidad permanece sin cambios.
+- Mapeo integrado exactamente según la tabla definida por el usuario.
+
+
+CORRECCIÓN DEL ERROR DE CARGA
+- Se eliminó la dependencia de imágenes SVG externas en los resultados.
+- Los ocho SVG se incorporaron directamente a app.js y se renderizan en línea.
+- Esto evita que el navegador muestre el texto alternativo por una ruta 404 o por no haberse subido la carpeta assets/runes/.
